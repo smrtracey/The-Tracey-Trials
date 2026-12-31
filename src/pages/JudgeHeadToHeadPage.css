@@ -104,8 +104,9 @@
   outline-offset: -3px;
 }
 
-/* On a TV or desktop the five cards stretch to fill the screen. */
-@media (min-width: 1100px) {
+/* On a TV or desktop the five cards stretch to fill the screen. TV browsers often report
+   a width well below their real resolution, so this keys off orientation. */
+@media (orientation: landscape) and (min-width: 600px) {
   .head-to-head-menu {
     padding: 3vh 2vw;
   }

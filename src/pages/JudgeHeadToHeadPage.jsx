@@ -9,6 +9,7 @@ function JudgeHeadToHeadPage() {
       <header className="finale-masthead">
         <span><b>TT</b> &nbsp; The Tracey Trials</span>
         <Link to="/judge">← Back to dashboard</Link>
+        <Link to="/judge/head-to-head/rules">Rules</Link>
       </header>
       <h1 className="head-to-head-heading">Head to <em>Head</em></h1>
       <div className="head-to-head-cards">

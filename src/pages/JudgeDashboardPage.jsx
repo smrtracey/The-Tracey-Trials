@@ -456,7 +456,7 @@ function JudgeDashboardPage() {
           <button
             type="button"
             className="button-secondary"
-            onClick={() => navigate('/judge/head-to-head')}
+            onClick={() => navigate('/judge/head-to-head/rules')}
           >
             Head to head
           </button>

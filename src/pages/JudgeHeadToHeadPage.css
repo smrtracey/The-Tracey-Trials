@@ -159,6 +159,75 @@
   border-top: 1px solid var(--border);
 }
 
+.head-to-head-rounds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 1.5vw;
+  width: min(1500px, 100%);
+  margin: 4vh auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.head-to-head-rounds li {
+  padding: 2.5vh 1.5vw;
+  border: 2px solid #0369a1;
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.head-to-head-rounds h2 {
+  margin: 0;
+  color: var(--accent);
+  font-size: clamp(1.3rem, min(2.4vw, 4.2vh), 3rem);
+  text-transform: uppercase;
+}
+
+.head-to-head-rounds p,
+.head-to-head-rule-list {
+  color: var(--text-h);
+  font-size: clamp(.95rem, min(1.6vw, 2.8vh), 2rem);
+  line-height: 1.4;
+}
+
+.head-to-head-rounds p {
+  margin: 1vh 0 0;
+}
+
+.head-to-head-rule-list {
+  width: min(1500px, 100%);
+  margin: 3vh auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.head-to-head-rule-list li {
+  padding: 1.2vh 0;
+}
+
+.head-to-head-rule-list li + li {
+  border-top: 1px solid var(--border);
+}
+
+.head-to-head-rules .head-to-head-spin {
+  margin-top: 3vh;
+}
+
+@media (orientation: landscape) and (min-width: 600px) {
+  .head-to-head-rules {
+    padding: 3vh 4vw;
+  }
+
+  .head-to-head-rules .head-to-head-heading {
+    margin-top: 2vh;
+    font-size: min(6vw, 10vh);
+  }
+
+  .head-to-head-rules .head-to-head-rounds {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .head-to-head-wheel {
   position: relative;
   width: min(100%, 560px, 70vh);

@@ -6,6 +6,7 @@ import ChangePasswordPage from './pages/ChangePasswordPage'
 import HomePage from './pages/HomePage'
 import JudgeDashboardPage from './pages/JudgeDashboardPage'
 import JudgeHeadToHeadPage from './pages/JudgeHeadToHeadPage'
+import JudgeHeadToHeadRulesPage from './pages/JudgeHeadToHeadRulesPage'
 import JudgeHeadToHeadSpinPage from './pages/JudgeHeadToHeadSpinPage'
 import JudgeLogoQuizPage from './pages/JudgeLogoQuizPage'
 import JudgePresentationPage from './pages/JudgePresentationPage'
@@ -76,6 +77,14 @@ function App() {
           element={
             <ProtectedRoute requirePasswordUpdated allowedRoles={['judge']}>
               <JudgeHeadToHeadPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/judge/head-to-head/rules"
+          element={
+            <ProtectedRoute requirePasswordUpdated allowedRoles={['judge']}>
+              <JudgeHeadToHeadRulesPage />
             </ProtectedRoute>
           }
         />

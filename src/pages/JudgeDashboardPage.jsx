@@ -353,6 +353,7 @@ function JudgeDashboardPage() {
             const adjustmentDelta = judgeAdjustmentPoints - previousAdjustment;
 
             return {
+              ...entry,
               judgeAdjustmentPoints,
               longGamePoints: (entry.longGamePoints ?? 0) + adjustmentDelta,
             };

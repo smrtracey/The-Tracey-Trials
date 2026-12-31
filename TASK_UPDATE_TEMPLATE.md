@@ -220,7 +220,9 @@ Goal: Create the best Task
 
 Description: You have 3 months to submit your task. In the following 3 months other players will try to complete the tasks you've made. Taskmaster will assign points based on how much he likes the task and how many other players completed them.
 
-Type: timed, team
+Type: timed
+
+Deadline: September 15th, 2026
 
 hasSubmission: true
 

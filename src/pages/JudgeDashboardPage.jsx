@@ -438,6 +438,29 @@ function JudgeDashboardPage() {
             Sign out
           </button>
         </div>
+        <nav className="judge-presentation-nav" aria-label="Judge pages">
+          <button
+            type="button"
+            className="button-secondary"
+            onClick={() => navigate('/judge/presentation')}
+          >
+            Long Game presentation
+          </button>
+          <button
+            type="button"
+            className="button-secondary"
+            onClick={() => navigate('/judge/podium')}
+          >
+            Top three reveal
+          </button>
+          <button
+            type="button"
+            className="button-secondary"
+            onClick={() => navigate('/judge/head-to-head')}
+          >
+            Head to head
+          </button>
+        </nav>
         {error ? <div className="error-banner">{error}</div> : null}
         <NotificationPanel
           contestants={contestants}

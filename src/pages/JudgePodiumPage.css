@@ -1,0 +1,254 @@
+.podium-reveal {
+  padding-bottom: 215px;
+  text-align: center;
+}
+
+.podium-reveal .finale-masthead {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.podium-reveal .finale-masthead a {
+  text-align: center;
+}
+
+.podium-reveal .finale-subtitle {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.podium-reveal-heading {
+  color: var(--text-h);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3rem, 6vw, 5.7rem);
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: .98;
+}
+
+.podium-reveal-heading em {
+  color: var(--accent);
+}
+
+.podium-reveal-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  justify-items: center;
+  max-width: 860px;
+  margin: 32px auto 0;
+}
+
+.podium-reveal-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 8px;
+  width: min(100%, 620px);
+  min-width: 0;
+  min-height: 150px;
+  padding: 18px clamp(20px, 3vw, 32px);
+  border: 1px solid var(--medal-border);
+  border-radius: 18px;
+  background: linear-gradient(110deg, var(--medal-background), var(--surface));
+  animation: podium-reveal-enter .55s ease both;
+}
+
+.podium-reveal-card--bronze {
+  --medal-border: #b97955;
+  --medal-background: #fff1e8;
+  --medal-text: #873e1e;
+}
+
+.podium-reveal-card--silver {
+  --medal-border: #94a3b8;
+  --medal-background: #e9eef5;
+  --medal-text: #475569;
+}
+
+.podium-reveal-card--gold {
+  --medal-border: #c49321;
+  --medal-background: #fff5cf;
+  --medal-text: #805400;
+  width: 100%;
+  min-height: 220px;
+  padding: 26px clamp(24px, 4vw, 48px);
+  border-width: 2px;
+  box-shadow: 0 0 40px rgba(214, 160, 33, .3);
+}
+
+.podium-reveal-card--gold .podium-medal {
+  width: 72px;
+  height: 72px;
+  font-size: 2rem;
+}
+
+.podium-reveal-card--gold .podium-reveal-score strong {
+  font-size: 2rem;
+}
+
+.podium-medal {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border: 2px solid var(--medal-border);
+  border-radius: 50%;
+  background: var(--medal-background);
+  color: var(--medal-text);
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.podium-reveal-place {
+  color: var(--medal-text);
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.podium-reveal .podium-reveal-card h2 {
+  margin: 8px 0 0;
+  font-size: clamp(1.5rem, 2.5vw, 2.4rem);
+  overflow-wrap: anywhere;
+}
+
+.podium-reveal .podium-reveal-card--gold h2 {
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+}
+
+.podium-reveal-score {
+  color: var(--text-soft);
+  font-size: 1rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.podium-reveal-score strong {
+  color: var(--medal-text);
+  font-size: 1.6rem;
+}
+
+.podium-confetti {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.podium-confetti span {
+  position: absolute;
+  top: -20px;
+  left: var(--confetti-x);
+  width: 9px;
+  height: 15px;
+  border-radius: 2px;
+  background: #d6a021;
+  opacity: 0;
+  animation: podium-confetti-fall 2.8s ease-in var(--confetti-delay) both;
+}
+
+.podium-confetti span:nth-child(3n + 2) { background: #94a3b8; }
+.podium-confetti span:nth-child(3n) { background: #b86f48; }
+
+.podium-confetti--winner span {
+  animation-duration: 4.5s;
+}
+
+.podium-confetti .podium-sparkle {
+  position: absolute;
+  top: var(--sparkle-y);
+  left: var(--sparkle-x);
+  color: #eab83c;
+  font-size: clamp(1.5rem, 4vw, 3.5rem);
+  font-style: normal;
+  opacity: 0;
+  animation: podium-sparkle 2s ease-out var(--sparkle-delay) both;
+}
+
+.podium-reveal .finale-controls {
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.podium-reveal .finale-buttons {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.podium-sound-error {
+  color: var(--text-h);
+  font-size: .8rem;
+}
+
+@keyframes podium-reveal-enter {
+  from { opacity: 0; transform: translateY(-18px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes podium-confetti-fall {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0); }
+  12% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--confetti-drift), 105vh) rotate(720deg); }
+}
+
+@keyframes podium-sparkle {
+  0%, 100% { opacity: 0; transform: scale(.2) rotate(-30deg); }
+  35% { opacity: 1; transform: scale(1.2) rotate(15deg); }
+}
+
+@media (prefers-color-scheme: dark) {
+  .podium-reveal-card--bronze {
+    --medal-border: #bd805d;
+    --medal-background: #3b241d;
+    --medal-text: #ffc09c;
+  }
+  .podium-reveal-card--silver {
+    --medal-border: #93a4bb;
+    --medal-background: #293747;
+    --medal-text: #e2e8f0;
+  }
+  .podium-reveal-card--gold {
+    --medal-border: #d6aa46;
+    --medal-background: #473719;
+    --medal-text: #ffe294;
+  }
+}
+
+@media (max-width: 520px) {
+  .podium-reveal-card {
+    padding: 16px 18px;
+  }
+  .podium-medal { width: 46px; height: 46px; }
+  .podium-reveal-card--gold { padding: 24px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .podium-reveal-card { animation: none; }
+  .podium-confetti { display: none; }
+}
+
+@media print {
+  .podium-reveal-card { animation: none; }
+  .podium-confetti { display: none; }
+  .podium-reveal-card--bronze {
+    --medal-border: #b97955;
+    --medal-background: #fff1e8;
+    --medal-text: #873e1e;
+  }
+  .podium-reveal-card--silver {
+    --medal-border: #94a3b8;
+    --medal-background: #e9eef5;
+    --medal-text: #475569;
+  }
+  .podium-reveal-card--gold {
+    --medal-border: #c49321;
+    --medal-background: #fff5cf;
+    --medal-text: #805400;
+  }
+}

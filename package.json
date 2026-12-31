@@ -11,7 +11,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "start": "node server/src/server.js",
-    "test": "node --test server/src/models/Submission.test.js server/src/services/submissionDownloadService.test.js",
+    "test": "node --test server/src/models/Submission.test.js server/src/services/submissionDownloadService.test.js src/lib/longGamePresentation.test.js src/lib/headToHeadChallenges.test.js",
     "test:r2": "node server/src/scripts/testR2SubmissionFlow.js",
     "seed:users": "node server/src/scripts/seedUsers.js",
     "seed:test-user": "node server/src/scripts/seedTestUser.js",
@@ -27,6 +27,7 @@
     "archiver": "^8.0.0",
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
+    "country-flag-icons": "^1.6.22",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "jsonwebtoken": "^9.0.3",
@@ -36,6 +37,7 @@
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "react-router-dom": "^7.14.1",
+    "simple-icons": "^16.42.0",
     "web-push": "^3.6.7"
   },
   "devDependencies": {

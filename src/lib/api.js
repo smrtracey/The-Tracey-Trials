@@ -230,6 +230,7 @@ export async function fetchJudgeLongGameRounds(token) {
 
 export async function fetchJudgeLeaderboard(token) {
   return request('/api/judge/leaderboard', {
+    cache: 'no-store',
     headers: {
       Authorization: `Bearer ${token}`,
     },

@@ -1,0 +1,372 @@
+.finale-presentation {
+  --finale-cooperate-text: #1d4ed8;
+  --finale-cooperate-bg: #dbeafe;
+  --finale-betray-text: #b91c1c;
+  --finale-betray-bg: #fee2e2;
+  --finale-none-text: #92400e;
+  --finale-none-bg: #fef3c7;
+  --finale-label-accent: #0369a1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 38px clamp(22px, 6vw, 100px) 100px;
+}
+
+.finale-masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  color: var(--text-soft);
+  font-size: .73rem;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.finale-masthead b,
+.finale-masthead a {
+  color: var(--accent);
+}
+
+.finale-masthead a {
+  text-align: right;
+}
+
+.finale-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.finale-slide {
+  display: none;
+  width: min(1200px, 100%);
+  margin: 48px auto;
+}
+
+.finale-slide.is-active {
+  display: block;
+}
+
+.finale-eyebrow {
+  margin: 0 0 18px;
+  color: var(--finale-label-accent);
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.finale-slide h2 {
+  color: var(--text-h);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3rem, 6vw, 5.7rem);
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: .98;
+}
+
+.finale-slide h2 em {
+  color: var(--accent);
+  font-weight: inherit;
+}
+
+.finale-subtitle {
+  max-width: 60ch;
+  margin-top: 24px;
+  color: var(--text-soft);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.6;
+}
+
+.finale-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 36px;
+}
+
+.finale-chips span {
+  padding: 10px 15px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: .8rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.finale-round-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.finale-round-date {
+  color: var(--text-soft);
+  font-size: .9rem;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.finale-matchups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.finale-matchup {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.finale-matchup-title {
+  padding: 11px 18px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-soft);
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.finale-player {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+}
+
+.finale-player + .finale-player {
+  border-top: 1px solid var(--border);
+}
+
+.finale-player-name {
+  color: var(--text-h);
+  font-size: clamp(.95rem, 1.6vw, 1.15rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.finale-vote {
+  padding: 6px 9px;
+  border-radius: 99px;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.finale-vote--cooperate { color: var(--finale-cooperate-text); background: var(--finale-cooperate-bg); }
+.finale-vote--betray { color: var(--finale-betray-text); background: var(--finale-betray-bg); }
+.finale-vote--none { color: var(--finale-none-text); background: var(--finale-none-bg); }
+.finale-vote--pending { color: var(--text); background: var(--surface-strong); }
+
+.finale-points {
+  min-width: 40px;
+  color: var(--finale-label-accent);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.finale-round-foot {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+  color: var(--text-soft);
+  font-size: .85rem;
+  line-height: 1.5;
+}
+
+.finale-round-foot strong {
+  color: var(--text-h);
+}
+
+.finale-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.finale-stats--two {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.finale-stat {
+  padding: clamp(22px, 3vw, 38px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.finale-stat strong {
+  display: block;
+  color: var(--accent);
+  font-family: Georgia, serif;
+  font-size: clamp(3.6rem, 7vw, 6rem);
+  line-height: 1;
+}
+
+.finale-stat span {
+  display: block;
+  margin-top: 15px;
+  color: var(--text-h);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.finale-stat small {
+  display: block;
+  margin-top: 10px;
+  color: var(--text-soft);
+  font-size: .82rem;
+  line-height: 1.5;
+}
+
+.finale-note {
+  max-width: 80ch;
+  margin-top: 22px;
+  color: var(--text-soft);
+  font-size: .83rem;
+  line-height: 1.6;
+}
+
+.finale-controls {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 16px clamp(22px, 6vw, 100px);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.finale-control-info {
+  color: var(--text-soft);
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.finale-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.finale-buttons button {
+  padding: 10px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--surface-strong);
+  color: var(--text-h);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.finale-buttons .finale-next {
+  border-color: #0369a1;
+  background: #0369a1;
+  color: white;
+}
+
+.finale-buttons button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.finale-buttons button:focus-visible,
+.finale-masthead a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.finale-progress {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width .25s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  .finale-presentation {
+    --finale-cooperate-text: #bfdbfe;
+    --finale-cooperate-bg: #1e3a8a;
+    --finale-betray-text: #fecaca;
+    --finale-betray-bg: #7f1d1d;
+    --finale-none-text: #fde68a;
+    --finale-none-bg: #78350f;
+    --finale-label-accent: #38bdf8;
+  }
+}
+
+@media (max-width: 700px) {
+  .finale-presentation { padding-top: 24px; }
+  .finale-slide { margin: 34px auto; }
+  .finale-round-header { align-items: start; flex-direction: column; gap: 10px; }
+  .finale-round-date { text-align: left; }
+  .finale-matchups, .finale-stats { grid-template-columns: 1fr; }
+  .finale-player { padding: 10px 14px; }
+  .finale-stat { padding: 20px; }
+  .finale-stat strong { font-size: 3.2rem; }
+  .finale-hint { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finale-progress { transition: none; }
+}
+
+@media print {
+  @page finale { size: landscape; margin: 12mm; }
+  html:has(.finale-presentation),
+  body:has(.finale-presentation),
+  #root:has(.finale-presentation) { position: static; height: auto; overflow: visible; background: white; }
+  .finale-presentation {
+    --surface: #fff;
+    --surface-strong: #e7eef8;
+    --border: rgba(71, 85, 105, .2);
+    --text: #334155;
+    --text-soft: #526277;
+    --text-h: #0b1220;
+    --accent: #0369a1;
+    --finale-label-accent: #0369a1;
+    --finale-cooperate-text: #1d4ed8;
+    --finale-cooperate-bg: #dbeafe;
+    --finale-betray-text: #b91c1c;
+    --finale-betray-bg: #fee2e2;
+    --finale-none-text: #92400e;
+    --finale-none-bg: #fef3c7;
+    display: block;
+    page: finale;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .finale-masthead, .finale-controls { display: none; }
+  .finale-content { display: block; }
+  .finale-slide, .finale-slide.is-active {
+    display: block;
+    width: 100%;
+    min-height: 180mm;
+    margin: 0;
+    break-after: page;
+  }
+  .finale-slide:last-child { break-after: auto; }
+}

@@ -57,6 +57,14 @@ npm run dev:full
 
 Frontend runs on `http://localhost:5173` and the API runs on `http://localhost:4000`.
 
+## Long Game presentation
+
+Judges can open the presentation from the dashboard. It loads current Long Game results through the judge-only API; the submission figures are fixed presentation figures, not live statistics.
+
+The dashboard's top-three reveal fetches the latest leaderboard when opened, then reveals third, second and first place in order. The winner reveal plays applause, with controls to mute or replay it.
+
+The applause sound is [“Well Done” by qubodup](https://opengameart.org/content/well-done), available under [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+
 ## Deploy on Render
 
 This repository includes a Render Blueprint file at `render.yaml` that creates:

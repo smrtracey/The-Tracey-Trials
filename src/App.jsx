@@ -5,6 +5,12 @@ import { AuthProvider } from './context/AuthContext'
 import ChangePasswordPage from './pages/ChangePasswordPage'
 import HomePage from './pages/HomePage'
 import JudgeDashboardPage from './pages/JudgeDashboardPage'
+import JudgeHeadToHeadPage from './pages/JudgeHeadToHeadPage'
+import JudgeHeadToHeadSpinPage from './pages/JudgeHeadToHeadSpinPage'
+import JudgeLogoQuizPage from './pages/JudgeLogoQuizPage'
+import JudgePresentationPage from './pages/JudgePresentationPage'
+import JudgePodiumPage from './pages/JudgePodiumPage'
+import JudgeTriviaGamePage from './pages/JudgeTriviaGamePage'
 import LoginPage from './pages/LoginPage'
 import PlayerDetailsPage from './pages/PlayerDetailsPage'
 import PlayerTasksPage from './pages/PlayerTasksPage'
@@ -46,6 +52,54 @@ function App() {
           element={
             <ProtectedRoute requirePasswordUpdated allowedRoles={['judge']}>
               <PlayerDetailsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/judge/presentation"
+          element={
+            <ProtectedRoute requirePasswordUpdated allowedRoles={['judge']}>
+              <JudgePresentationPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/judge/podium"
+          element={
+            <ProtectedRoute requirePasswordUpdated allowedRoles={['judge']}>
+              <JudgePodiumPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/judge/head-to-head"
+          element={
+            <ProtectedRoute requirePasswordUpdated allowedRoles={['judge']}>
+              <JudgeHeadToHeadPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/judge/head-to-head/:categoryId"
+          element={
+            <ProtectedRoute requirePasswordUpdated allowedRoles={['judge']}>
+              <JudgeHeadToHeadSpinPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/judge/head-to-head/trivia/logo-quiz"
+          element={
+            <ProtectedRoute requirePasswordUpdated allowedRoles={['judge']}>
+              <JudgeLogoQuizPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/judge/head-to-head/trivia/:gameId"
+          element={
+            <ProtectedRoute requirePasswordUpdated allowedRoles={['judge']}>
+              <JudgeTriviaGamePage />
             </ProtectedRoute>
           }
         />

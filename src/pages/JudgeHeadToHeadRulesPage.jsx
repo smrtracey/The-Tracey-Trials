@@ -14,6 +14,7 @@ const RULES = [
   'If the challenger loses, they cannot make another challenge in that round.',
   'If the challenger wins their first game, they may make 1 more challenge in that round.',
   'You cannot target the same person twice in the same round.',
+  'A player may decline 1 challenge per round.',
 ]
 
 function JudgeHeadToHeadRulesPage() {
